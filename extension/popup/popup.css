@@ -1,0 +1,100 @@
+:root {
+  color-scheme: light dark;
+  font: 14px/1.5 system-ui, sans-serif;
+  --accent: light-dark(#4338ca, #4f46e5);
+  --accent-hover: light-dark(#3730a3, #4338ca);
+  --muted: light-dark(#475569, #aeb8c8);
+}
+
+body {
+  width: 320px;
+  margin: 0;
+  background: light-dark(#f8fafc, #101425);
+  color: CanvasText;
+}
+
+body:has(#permission-view:not([hidden])) {
+  margin: 48px auto;
+}
+
+main {
+  padding: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.brand svg {
+  width: 16px;
+  height: 16px;
+  padding: 6px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 8px 0 20px;
+  color: var(--muted);
+}
+
+#status {
+  margin: 0;
+  font-weight: 600;
+}
+
+#status:not(:empty) {
+  margin-bottom: 8px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid ButtonBorder;
+  border-radius: 8px;
+  background: ButtonFace;
+  color: ButtonText;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  flex: 1;
+  border-color: transparent;
+  background: var(--accent);
+  color: #fff;
+}
+
+.primary:enabled:hover {
+  background: var(--accent-hover);
+}
+
+.primary:disabled {
+  border-color: ButtonBorder;
+  background: ButtonFace;
+  color: GrayText;
+  cursor: default;
+}
+
+button:focus-visible {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}

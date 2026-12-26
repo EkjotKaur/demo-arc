@@ -1,0 +1,36 @@
+<!doctype html>
+<!-- Used by the toolbar popup and, on first use, by the microphone permission tab. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Demo-arc</title>
+    <link rel="stylesheet" href="popup.css">
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <div class="brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M9 5v14l11-7z"/>
+        </svg>
+        <span>demo-arc</span>
+      </div>
+      <section id="recording-view">
+        <h1>Turn recordings into polished demos.</h1>
+        <p class="subtitle">Record your tab and narrate as you go.</p>
+        <p id="status" role="status" tabindex="-1"></p>
+        <div class="actions">
+          <button id="primary" class="primary" type="button" disabled>Start recording</button>
+          <button id="discard" type="button" hidden>Discard recording</button>
+        </div>
+      </section>
+      <section id="permission-view" hidden>
+        <h1>Allow microphone access</h1>
+        <p class="subtitle">Demo-arc uses your microphone to record your narration.</p>
+        <p id="permission-status" role="status"></p>
+        <button id="allow-microphone" class="primary" type="button" hidden>Try again</button>
+      </section>
+    </main>
+  </body>
+</html>

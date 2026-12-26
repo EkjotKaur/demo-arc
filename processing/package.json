@@ -1,0 +1,36 @@
+{
+  "name": "demo-arc-processing",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "step-0-extract-audio": "node step-0-extract-audio/extract-audio.ts",
+    "step-1-transcribe": "node --env-file-if-exists=.env step-1-transcribe/transcribe.ts",
+    "step-2-classify-zoom": "node --env-file-if-exists=.env step-2-classify-zoom/classify-zoom.ts",
+    "step-3-rewrite-script": "node --env-file-if-exists=.env step-3-rewrite-script/rewrite-script.ts",
+    "step-4-generate-voiceover": "node --env-file-if-exists=.env step-4-generate-voiceover/generate-voiceover.ts",
+    "step-5-prepare-editor": "node step-5-prepare-editor/prepare-editor.ts",
+    "generate-story": "node --env-file-if-exists=.env story/create-story.ts",
+    "generate-story-stills": "node --env-file-if-exists=.env story/create-stills.ts",
+    "generate-story-clips": "node --env-file-if-exists=.env story/create-clips.ts",
+    "package-story-scenes": "node story/create-manifest.ts",
+    "editor": "node --env-file-if-exists=.env step-5-prepare-editor/editor.ts preview",
+    "editor:render": "node --env-file-if-exists=.env step-5-prepare-editor/editor.ts render",
+    "editor:captions": "node step-5-prepare-editor/editor.ts transcribe",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-sdk/client-polly": "^3.1187.0",
+    "animejs": "4.5.0",
+    "assemblyai": "4.43.6",
+    "esbuild": "0.28.2",
+    "hyperframes": "0.10.21"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "~5.9.3"
+  }
+}
